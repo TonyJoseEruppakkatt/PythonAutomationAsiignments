@@ -143,7 +143,6 @@ def save_price_history(product):
 def get_previous_price(product_url):
 
     if not os.path.exists(HISTORY_FILE):
-
         return None
 
     previous_price = None
@@ -160,10 +159,72 @@ def get_previous_price(product_url):
         for row in reader:
 
             if row["URL"] == product_url:
-
                 previous_price = float(row["Price"])
 
     return previous_price
+
+def read_product_urls():
+
+    product_urls = []
+
+    with open(
+        "products.csv",
+        "r",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+
+        reader = csv.DictReader(file)
+
+        for row in reader:
+
+            url = row["Product URL"].strip()
+
+            if url:
+                product_urls.append(url)
+
+    return product_urls
+
+def generate_price_reduction_report(reductions):
+
+    report_file = os.path.join(
+        OUTPUT_FOLDER,
+        "price_reduction_report.csv"
+    )
+
+    # Sort by largest price reduction
+    reductions.sort(
+        key=lambda item: item["reduction"],
+        reverse=True
+    )
+
+    fieldnames = [
+        "Product Name",
+        "Previous Price",
+        "Current Price",
+        "Price Reduction",
+        "Reduction Percentage",
+        "URL"
+    ]
+
+    with open(
+        report_file,
+        "w",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+
+        writer = csv.DictWriter(
+            file,
+            fieldnames=fieldnames
+        )
+
+        writer.writeheader()
+
+        writer.writerows(reductions)
+
+    print("\nPrice reduction report generated!")
+    print("Location:", report_file)
 
 
 # Compare prices
@@ -216,57 +277,104 @@ def identify_website(url):
 def main():
 
     print("===================================")
-    print("       PRODUCT PRICE TRACKER")
+    print("    MULTI-PRODUCT PRICE TRACKER")
     print("===================================")
 
     create_output_folder()
 
-    product_url = input(
-        "\nEnter product page URL: "
-    ).strip()
+    product_urls = read_product_urls()
 
-    if not product_url.startswith(("http://", "https://")):
+    if not product_urls:
 
-        print("Please enter a valid HTTP or HTTPS URL.")
-
+        print("No product URLs found!")
         return
 
-    html = fetch_webpage(product_url)
+    reductions = []
 
-    if html is None:
+    for product_url in product_urls:
 
-        return
+        print("\nChecking product:", product_url)
 
-    product = extract_product_details(
-        html,
-        product_url
-    )
+        html = fetch_webpage(product_url)
 
-    if product is None:
+        if html is None:
+            continue
 
-        return
+        product = extract_product_details(
+            html,
+            product_url
+        )
 
-    # Get previous price before saving current price
-    previous_price = get_previous_price(product_url)
+        if product is None:
+            continue
 
-    print("\n========== PRODUCT DETAILS ==========")
+        # Get previous price before saving current price
+        previous_price = get_previous_price(product_url)
 
-    print("Product:", product["product_name"])
+        current_price = float(product["price"])
 
-    print(f"Current Price: ₹{product['price']:,.2f}")
+        print("\nProduct:", product["product_name"])
+        print(f"Current Price: ₹{current_price:,.2f}")
 
-    print("Availability:", product["availability"])
+        compare_prices(
+            previous_price,
+            current_price
+        )
 
-    print("Product URL:", product["url"])
+        # Check whether price decreased
+        if previous_price is not None:
 
-    # Compare prices
-    compare_prices(
-        previous_price,
-        product["price"]
-    )
+            if current_price < previous_price:
 
-    # Save latest price
-    save_price_history(product)
+                reduction = previous_price - current_price
+
+                percentage = (
+                    reduction / previous_price
+                ) * 100
+
+                reductions.append({
+
+                    "Product Name": product["product_name"],
+
+                    "Previous Price": previous_price,
+
+                    "Current Price": current_price,
+
+                    "Price Reduction": round(reduction, 2),
+
+                    "Reduction Percentage": round(percentage, 2),
+
+                    "URL": product_url
+
+                })
+
+        # Save current price
+        save_price_history(product)
+
+    # Generate final report
+    generate_price_reduction_report(reductions)
+
+    print("\n========== FINAL SUMMARY ==========")
+
+    print("Products monitored:", len(product_urls))
+
+    print("Products with price reductions:", len(reductions))
+
+    if reductions:
+
+        print("\nLargest price reductions:")
+
+        for item in reductions:
+
+            print(
+                item["Product Name"],
+                "| Reduction: ₹",
+                item["Price Reduction"]
+            )
+
+    else:
+
+        print("No price reductions found.")
 
 
 if __name__ == "__main__":
