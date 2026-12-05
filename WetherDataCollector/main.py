@@ -224,25 +224,83 @@ def save_to_csv(weather_data):
         print("Error saving CSV file:", error)
 
 
+def read_cities_from_csv():
+
+    filename = input("Enter CSV file path: ")
+
+    cities = []
+
+    try:
+
+        with open(filename, "r", newline="", encoding="utf-8-sig") as file:
+
+            reader = csv.DictReader(file)
+
+            if not reader.fieldnames or "City" not in reader.fieldnames:
+                print("CSV must contain a 'City' column.")
+                return []
+
+            for row in reader:
+
+                city = row.get("City", "").strip()
+
+                if city:
+                    cities.append(city)
+
+        print(f"\n{len(cities)} cities loaded successfully.")
+
+        return cities
+
+    except FileNotFoundError:
+
+        print("CSV file not found!")
+
+        return []
+
+    except OSError as error:
+
+        print("Error reading CSV file:", error)
+
+        return []
+
+
 # Main program
+
 def main():
 
     print("=" * 50)
     print("       API-BASED WEATHER DATA COLLECTOR")
     print("=" * 50)
 
-    cities_input = input(
-        "\nEnter city names separated by commas: "
-    )
+    print("\n1. Enter cities manually")
+    print("2. Read cities from CSV file")
 
-    cities = [
-        city.strip()
-        for city in cities_input.split(",")
-        if city.strip()
-    ]
+    choice = input("\nSelect an option: ")
+
+    if choice == "1":
+
+        cities_input = input(
+            "\nEnter city names separated by commas: "
+        )
+
+        cities = [
+            city.strip()
+            for city in cities_input.split(",")
+            if city.strip()
+        ]
+
+    elif choice == "2":
+
+        cities = read_cities_from_csv()
+
+    else:
+
+        print("Invalid choice!")
+        return
 
     if not cities:
-        print("Please enter at least one city.")
+
+        print("No cities available!")
         return
 
     weather_data = []
