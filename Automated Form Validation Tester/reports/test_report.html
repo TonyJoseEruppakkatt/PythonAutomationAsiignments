@@ -1,0 +1,335 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <title>Automated Form Validation Test Report</title>
+
+        <style>
+
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f6f9;
+                padding: 25px;
+            }
+
+            .container {
+                max-width: 1400px;
+                margin: auto;
+            }
+
+            h1 {
+                text-align: center;
+                color: #243447;
+            }
+
+            .date {
+                text-align: center;
+                color: #666;
+            }
+
+            .summary {
+                display: flex;
+                gap: 15px;
+                margin: 30px 0;
+                flex-wrap: wrap;
+            }
+
+            .card {
+                background: white;
+                padding: 20px;
+                flex: 1;
+                min-width: 150px;
+                text-align: center;
+                border-radius: 8px;
+                box-shadow: 0 2px 6px #ddd;
+            }
+
+            .card h2 {
+                margin: 5px;
+                font-size: 30px;
+            }
+
+            .total {
+                color: #2563eb;
+            }
+
+            .passed {
+                color: #16a34a;
+            }
+
+            .failed {
+                color: #dc2626;
+            }
+
+            .rate {
+                color: #7c3aed;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: white;
+                margin-top: 20px;
+            }
+
+            th, td {
+                border: 1px solid #ddd;
+                padding: 12px;
+                text-align: center;
+            }
+
+            th {
+                background: #243447;
+                color: white;
+            }
+
+            tr:nth-child(even) {
+                background: #f2f5f8;
+            }
+
+            .badge {
+                padding: 6px 12px;
+                border-radius: 5px;
+                color: white;
+                font-weight: bold;
+            }
+
+            .pass {
+                background: #16a34a;
+            }
+
+            .fail {
+                background: #dc2626;
+            }
+
+            .screenshot {
+                width: 150px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+            footer {
+                text-align: center;
+                margin-top: 30px;
+                color: #777;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+    <div class="container">
+
+        <h1>Automated Form Validation Test Report</h1>
+
+        <p class="date">
+            Execution Date: 09-12-2026 22:12:01
+        </p>
+
+        <div class="summary">
+
+            <div class="card">
+                <h2 class="total">7</h2>
+                <p>Total Test Cases</p>
+            </div>
+
+            <div class="card">
+                <h2 class="passed">7</h2>
+                <p>Passed Tests</p>
+            </div>
+
+            <div class="card">
+                <h2 class="failed">0</h2>
+                <p>Failed Tests</p>
+            </div>
+
+            <div class="card">
+                <h2 class="rate">100.0%</h2>
+                <p>Success Rate</p>
+            </div>
+
+        </div>
+
+        <h2>Test Execution Details</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Test ID</th>
+                    <th>Test Name</th>
+                    <th>Expected Result</th>
+                    <th>Actual Result</th>
+                    <th>Submission Prevented</th>
+                    <th>Status</th>
+                    <th>Screenshot</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                
+        <tr>
+            <td>TC01</td>
+
+            <td>Valid Registration</td>
+
+            <td>Registration successful!</td>
+
+            <td>Registration successful!</td>
+
+            <td>False</td>
+
+            <td>
+                <span class="badge pass">
+                    PASS
+                </span>
+            </td>
+
+            <td>Not required</td>
+        </tr>
+        
+        <tr>
+            <td>TC02</td>
+
+            <td>All Fields Empty</td>
+
+            <td>Name is required</td>
+
+            <td>Name is required</td>
+
+            <td>True</td>
+
+            <td>
+                <span class="badge pass">
+                    PASS
+                </span>
+            </td>
+
+            <td>Not required</td>
+        </tr>
+        
+        <tr>
+            <td>TC03</td>
+
+            <td>Empty Email</td>
+
+            <td>Email is required</td>
+
+            <td>Email is required</td>
+
+            <td>True</td>
+
+            <td>
+                <span class="badge pass">
+                    PASS
+                </span>
+            </td>
+
+            <td>Not required</td>
+        </tr>
+        
+        <tr>
+            <td>TC04</td>
+
+            <td>Invalid Email</td>
+
+            <td>Invalid email format</td>
+
+            <td>Invalid email format</td>
+
+            <td>True</td>
+
+            <td>
+                <span class="badge pass">
+                    PASS
+                </span>
+            </td>
+
+            <td>Not required</td>
+        </tr>
+        
+        <tr>
+            <td>TC05</td>
+
+            <td>Weak Password</td>
+
+            <td>Password must contain at least 8 characters</td>
+
+            <td>Password must contain at least 8 characters</td>
+
+            <td>True</td>
+
+            <td>
+                <span class="badge pass">
+                    PASS
+                </span>
+            </td>
+
+            <td>Not required</td>
+        </tr>
+        
+        <tr>
+            <td>TC06</td>
+
+            <td>Invalid Phone Number</td>
+
+            <td>Phone number must contain exactly 10 digits</td>
+
+            <td>Phone number must contain exactly 10 digits</td>
+
+            <td>True</td>
+
+            <td>
+                <span class="badge pass">
+                    PASS
+                </span>
+            </td>
+
+            <td>Not required</td>
+        </tr>
+        
+        <tr>
+            <td>TC07</td>
+
+            <td>Password Mismatch</td>
+
+            <td>Passwords do not match</td>
+
+            <td>Passwords do not match</td>
+
+            <td>True</td>
+
+            <td>
+                <span class="badge pass">
+                    PASS
+                </span>
+            </td>
+
+            <td>Not required</td>
+        </tr>
+        
+
+            </tbody>
+
+        </table>
+
+        <footer>
+            Automated Form Validation Tester |
+            Generated using Python and Playwright
+        </footer>
+
+    </div>
+
+    </body>
+
+    </html>
+    

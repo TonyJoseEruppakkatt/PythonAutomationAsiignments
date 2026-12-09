@@ -5,6 +5,7 @@
         "expected_result":"Registration successful!",
         "actual_result":"Registration successful!",
         "submission_prevented":false,
+        "screenshot":"",
         "status":"PASS"
     },
     {
@@ -13,6 +14,7 @@
         "expected_result":"Name is required",
         "actual_result":"Name is required",
         "submission_prevented":true,
+        "screenshot":"",
         "status":"PASS"
     },
     {
@@ -21,6 +23,7 @@
         "expected_result":"Email is required",
         "actual_result":"Email is required",
         "submission_prevented":true,
+        "screenshot":"",
         "status":"PASS"
     },
     {
@@ -29,6 +32,7 @@
         "expected_result":"Invalid email format",
         "actual_result":"Invalid email format",
         "submission_prevented":true,
+        "screenshot":"",
         "status":"PASS"
     },
     {
@@ -37,6 +41,7 @@
         "expected_result":"Password must contain at least 8 characters",
         "actual_result":"Password must contain at least 8 characters",
         "submission_prevented":true,
+        "screenshot":"",
         "status":"PASS"
     },
     {
@@ -45,6 +50,7 @@
         "expected_result":"Phone number must contain exactly 10 digits",
         "actual_result":"Phone number must contain exactly 10 digits",
         "submission_prevented":true,
+        "screenshot":"",
         "status":"PASS"
     },
     {
@@ -53,6 +59,7 @@
         "expected_result":"Passwords do not match",
         "actual_result":"Passwords do not match",
         "submission_prevented":true,
+        "screenshot":"",
         "status":"PASS"
     }
 ]
