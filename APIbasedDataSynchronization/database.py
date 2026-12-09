@@ -115,3 +115,66 @@ def update_customer(customer):
     connection.commit()
 
     connection.close()
+
+
+def create_sync_table():
+
+    connection = get_connection()
+
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS sync_status (
+
+            id INTEGER PRIMARY KEY,
+
+            last_sync_time TEXT
+
+        )
+    """)
+
+    cursor.execute("""
+        INSERT OR IGNORE INTO sync_status
+        (id, last_sync_time)
+        VALUES (1, NULL)
+    """)
+
+    connection.commit()
+
+    connection.close()
+
+
+def get_last_sync_time():
+
+    connection = get_connection()
+
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT last_sync_time
+        FROM sync_status
+        WHERE id = 1
+    """)
+
+    result = cursor.fetchone()
+
+    connection.close()
+
+    return result[0]
+
+
+def update_last_sync_time(sync_time):
+
+    connection = get_connection()
+
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        UPDATE sync_status
+        SET last_sync_time = ?
+        WHERE id = 1
+    """, (sync_time,))
+
+    connection.commit()
+
+    connection.close()

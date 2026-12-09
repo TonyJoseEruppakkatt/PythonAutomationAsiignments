@@ -4,13 +4,15 @@ import requests
 API_URL = "https://jsonplaceholder.typicode.com/users"
 
 
-def fetch_customers():
+def fetch_customers(last_sync_time=None):
+
     customers = []
 
     page = 1
     limit = 3
 
     try:
+
         while True:
 
             print(f"Fetching API page {page}...")
@@ -37,18 +39,17 @@ def fetch_customers():
 
             page += 1
 
-        print(f"Total customers retrieved: {len(customers)}")
+        print(
+            f"Total customers retrieved: {len(customers)}"
+        )
+
+        # JSONPlaceholder does not support updated_since.
+        # Return all records for local comparison.
 
         return customers
 
     except requests.exceptions.RequestException as error:
 
         print("API Error:", error)
-
-        return None
-
-    except ValueError as error:
-
-        print("Invalid API response:", error)
 
         return None
