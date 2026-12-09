@@ -8,6 +8,8 @@ import logging
 from pathlib import Path
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
+from difflib import SequenceMatcher
+from collections import defaultdict
 
 
 # ==========================================
@@ -614,6 +616,293 @@ def save_reports(df, config):
 
 
 # ==========================================
+# 12. NORMALISE PRODUCT NAMES FOR MATCHING
+# ==========================================
+
+def normalise_for_matching(name):
+
+    name = str(name).lower()
+
+    # Remove punctuation
+    name = re.sub(r"[^a-z0-9\s]", " ", name)
+
+    # Remove storage capacity variations
+    name = re.sub(
+        r"\b\d+\s?(gb|tb|mb)\b",
+        " ",
+        name
+    )
+
+    # Remove extra spaces
+    name = re.sub(r"\s+", " ", name)
+
+    return name.strip()
+
+
+# ==========================================
+# 13. CALCULATE PRODUCT NAME SIMILARITY
+# ==========================================
+
+def calculate_similarity(name1, name2):
+
+    name1 = normalise_for_matching(name1)
+
+    name2 = normalise_for_matching(name2)
+
+    return SequenceMatcher(
+        None,
+        name1,
+        name2
+    ).ratio()
+
+
+# ==========================================
+# 14. IDENTIFY SAME PRODUCTS
+# ==========================================
+
+def identify_matching_products(df):
+
+    if df.empty:
+        return []
+
+    product_groups = []
+
+    for _, row in df.iterrows():
+
+        product_name = row["Product Name"]
+
+        brand = row["Brand"]
+
+        matched = False
+
+        for group in product_groups:
+
+            reference_name = group[0]["Product Name"]
+
+            reference_brand = group[0]["Brand"]
+
+            # Check brand compatibility
+            if (
+                brand != "Unknown"
+                and reference_brand != "Unknown"
+                and brand.lower() != reference_brand.lower()
+            ):
+                continue
+
+            similarity = calculate_similarity(
+                product_name,
+                reference_name
+            )
+
+            # Similarity threshold
+            if similarity >= 0.82:
+
+                group.append(row.to_dict())
+
+                matched = True
+
+                break
+
+        if not matched:
+
+            product_groups.append([
+                row.to_dict()
+            ])
+
+    # Keep only products found on multiple websites
+    matching_groups = []
+
+    for group in product_groups:
+
+        websites = set(
+            item["Source Website"]
+            for item in group
+        )
+
+        if len(websites) >= 2:
+
+            matching_groups.append(group)
+
+    return matching_groups
+
+
+# ==========================================
+# 15. GENERATE PRICE COMPARISON REPORT
+# ==========================================
+
+def generate_price_comparison(df):
+
+    print("\nIdentifying products across websites...")
+
+    matching_groups = identify_matching_products(df)
+
+    if not matching_groups:
+
+        print("No matching products found across websites.")
+
+        return
+
+    summary_records = []
+
+    offer_records = []
+
+    for group in matching_groups:
+
+        # Ignore products with missing prices
+        valid_offers = [
+            item for item in group
+            if pd.notna(item["Price"])
+        ]
+
+        if not valid_offers:
+            continue
+
+        # Compare only prices in the same currency
+        currencies = set(
+            item["Currency"] for item in valid_offers
+        )
+
+        if len(currencies) != 1:
+            print(
+                "Skipping comparison due to different currencies:",
+                group[0]["Product Name"]
+            )
+            continue
+
+        # Lowest price
+        lowest_offer = min(
+            valid_offers,
+            key=lambda item: item["Price"]
+        )
+
+        # Highest price
+        highest_offer = max(
+            valid_offers,
+            key=lambda item: item["Price"]
+        )
+
+        prices = [
+            item["Price"] for item in valid_offers
+        ]
+
+        websites = set(
+            item["Source Website"]
+            for item in valid_offers
+        )
+
+        currency = valid_offers[0]["Currency"]
+
+        # Savings calculation
+        savings = (
+            highest_offer["Price"]
+            - lowest_offer["Price"]
+        )
+
+        # Comparison summary
+        summary_records.append({
+
+            "Product Name": group[0]["Product Name"],
+
+            "Brand": group[0]["Brand"],
+
+            "Number of Websites": len(websites),
+
+            "Lowest Price": lowest_offer["Price"],
+
+            "Lowest Price Website": lowest_offer["Source Website"],
+
+            "Highest Price": highest_offer["Price"],
+
+            "Highest Price Website": highest_offer["Source Website"],
+
+            "Average Price": round(
+                sum(prices) / len(prices), 2
+            ),
+
+            "Potential Savings": round(savings, 2),
+
+            "Currency": currency
+
+        })
+
+        # Individual website offers
+        for item in valid_offers:
+
+            offer_records.append({
+
+                "Product Name": item["Product Name"],
+
+                "Brand": item["Brand"],
+
+                "Website": item["Source Website"],
+
+                "Price": item["Price"],
+
+                "Currency": item["Currency"],
+
+                "Product URL": item["Product URL"]
+
+            })
+
+    if not summary_records:
+
+        print("No comparable products with valid prices.")
+
+        return
+
+    # Convert records into DataFrames
+    summary_df = pd.DataFrame(summary_records)
+
+    offers_df = pd.DataFrame(offer_records)
+
+    # Sort by potential savings
+    summary_df = summary_df.sort_values(
+        by="Potential Savings",
+        ascending=False
+    )
+
+    # Save Excel report
+    output_folder = Path("output")
+
+    output_folder.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    report_path = (
+        output_folder / "price_comparison_report.xlsx"
+    )
+
+    with pd.ExcelWriter(
+        report_path,
+        engine="openpyxl"
+    ) as writer:
+
+        summary_df.to_excel(
+            writer,
+            sheet_name="Price Comparison",
+            index=False
+        )
+
+        offers_df.to_excel(
+            writer,
+            sheet_name="Website Offers",
+            index=False
+        )
+
+    print("\nPrice comparison report generated!")
+
+    print("Matching product groups:", len(summary_df))
+
+    print("Report:", report_path)
+
+    logging.info(
+        "Price comparison report generated with %s matching groups",
+        len(summary_df)
+    )
+
+
+# ==========================================
 # 14. MAIN FUNCTION
 # ==========================================
 
@@ -668,13 +957,16 @@ def main():
 
         df = remove_duplicates(df)
 
-    # Apply price filtering
+   # Apply price filtering
     df = filter_products(df, config)
 
-    # Generate summary
+    # Generate cross-website price comparison
+    generate_price_comparison(df)
+
+    # Generate collection summary
     generate_summary(df)
 
-    # Save reports
+    # Save consolidated reports
     save_reports(df, config)
 
     print("\nCollection process completed!")
