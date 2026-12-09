@@ -1,0 +1,32 @@
+
+{
+    "sources": {
+        "dummyjson": {
+            "enabled": true,
+            "url": "https://dummyjson.com/products/category",
+            "categories": [
+                "smartphones",
+                "laptops",
+                "tablets",
+                "mobile-accessories"
+            ]
+        },
+        "fakestore": {
+            "enabled": true,
+            "url": "https://fakestoreapi.com/products/category/electronics"
+        },
+        "webscraper": {
+            "enabled": true,
+            "url": "https://webscraper.io/test-sites/e-commerce/static/computers/laptops",
+            "max_pages": 3
+        }
+    },
+    "settings": {
+        "currency": "USD",
+        "output_folder": "output",
+        "log_folder": "logs",
+        "minimum_price": 0,
+        "maximum_price": 5000,
+        "remove_duplicates": true
+    }
+}

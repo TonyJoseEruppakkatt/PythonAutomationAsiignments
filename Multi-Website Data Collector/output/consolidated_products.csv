@@ -1,0 +1,63 @@
+﻿Product Name,Brand,Price,Currency,Product URL,Source Website
+iPhone 5s,Apple,199.99,USD,https://dummyjson.com/products/121,DummyJSON
+iPhone 6,Apple,299.99,USD,https://dummyjson.com/products/122,DummyJSON
+iPhone 13 Pro,Apple,1099.99,USD,https://dummyjson.com/products/123,DummyJSON
+iPhone X,Apple,899.99,USD,https://dummyjson.com/products/124,DummyJSON
+Oppo A57,Oppo,249.99,USD,https://dummyjson.com/products/125,DummyJSON
+Oppo F19 Pro Plus,Oppo,399.99,USD,https://dummyjson.com/products/126,DummyJSON
+Oppo K1,Oppo,299.99,USD,https://dummyjson.com/products/127,DummyJSON
+Realme C35,Realme,149.99,USD,https://dummyjson.com/products/128,DummyJSON
+Realme X,Realme,299.99,USD,https://dummyjson.com/products/129,DummyJSON
+Realme XT,Realme,349.99,USD,https://dummyjson.com/products/130,DummyJSON
+Samsung Galaxy S7,Samsung,299.99,USD,https://dummyjson.com/products/131,DummyJSON
+Samsung Galaxy S8,Samsung,499.99,USD,https://dummyjson.com/products/132,DummyJSON
+Samsung Galaxy S10,Samsung,699.99,USD,https://dummyjson.com/products/133,DummyJSON
+Vivo S1,Vivo,249.99,USD,https://dummyjson.com/products/134,DummyJSON
+Vivo V9,Vivo,299.99,USD,https://dummyjson.com/products/135,DummyJSON
+Vivo X21,Vivo,499.99,USD,https://dummyjson.com/products/136,DummyJSON
+Apple MacBook Pro 14 Inch Space Grey,Apple,1999.99,USD,https://dummyjson.com/products/78,DummyJSON
+Asus Zenbook Pro Dual Screen Laptop,Asus,1799.99,USD,https://dummyjson.com/products/79,DummyJSON
+Huawei Matebook X Pro,Huawei,1399.99,USD,https://dummyjson.com/products/80,DummyJSON
+Lenovo Yoga 920,Lenovo,1099.99,USD,https://dummyjson.com/products/81,DummyJSON
+New DELL XPS 13 9300 Laptop,Dell,1499.99,USD,https://dummyjson.com/products/82,DummyJSON
+iPad Mini 2021 Starlight,Apple,499.99,USD,https://dummyjson.com/products/159,DummyJSON
+Samsung Galaxy Tab S8 Plus Grey,Samsung,599.99,USD,https://dummyjson.com/products/160,DummyJSON
+Samsung Galaxy Tab White,Samsung,349.99,USD,https://dummyjson.com/products/161,DummyJSON
+Amazon Echo Plus,Amazon,99.99,USD,https://dummyjson.com/products/99,DummyJSON
+Apple Airpods,Apple,129.99,USD,https://dummyjson.com/products/100,DummyJSON
+Apple AirPods Max Silver,Apple,549.99,USD,https://dummyjson.com/products/101,DummyJSON
+Apple Airpower Wireless Charger,Apple,79.99,USD,https://dummyjson.com/products/102,DummyJSON
+Apple HomePod Mini Cosmic Grey,Apple,99.99,USD,https://dummyjson.com/products/103,DummyJSON
+Apple iPhone Charger,Apple,19.99,USD,https://dummyjson.com/products/104,DummyJSON
+Apple MagSafe Battery Pack,Apple,99.99,USD,https://dummyjson.com/products/105,DummyJSON
+Apple Watch Series 4 Gold,Apple,349.99,USD,https://dummyjson.com/products/106,DummyJSON
+Beats Flex Wireless Earphones,Beats,49.99,USD,https://dummyjson.com/products/107,DummyJSON
+iPhone 12 Silicone Case with MagSafe Plum,Apple,29.99,USD,https://dummyjson.com/products/108,DummyJSON
+Monopod,Techgear,19.99,USD,https://dummyjson.com/products/109,DummyJSON
+Selfie Lamp with iPhone,Gadgetmaster,14.99,USD,https://dummyjson.com/products/110,DummyJSON
+Selfie Stick Monopod,Snaptech,12.99,USD,https://dummyjson.com/products/111,DummyJSON
+TV Studio Camera Pedestal,Provision,499.99,USD,https://dummyjson.com/products/112,DummyJSON
+WD 2TB Elements Portable External Hard Drive - USB 3.0,Unknown,64.0,USD,https://fakestoreapi.com/products/9,FakeStore API
+SanDisk SSD PLUS 1TB Internal SSD - SATA III 6 Gb/s,Unknown,109.0,USD,https://fakestoreapi.com/products/10,FakeStore API
+Silicon Power 256GB SSD 3D NAND A55 SLC Cache Performance Boost SATA III 2.5,Unknown,109.0,USD,https://fakestoreapi.com/products/11,FakeStore API
+WD 4TB Gaming Drive Works with Playstation 4 Portable External Hard Drive,Unknown,114.0,USD,https://fakestoreapi.com/products/12,FakeStore API
+Acer SB220Q bi 21.5 inches Full HD (1920 x 1080) IPS Ultra-Thin,Acer,599.0,USD,https://fakestoreapi.com/products/13,FakeStore API
+Samsung 49-Inch CHG90 144Hz Curved Gaming Monitor (LC49HG90DMNXZA) – Super Ultrawide Screen QLED,Samsung,999.99,USD,https://fakestoreapi.com/products/14,FakeStore API
+Packard 255 G2,Unknown,416.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/31,WebScraper
+Aspire E1-510,Unknown,306.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/32,WebScraper
+ThinkPad T540p,Unknown,1178.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/33,WebScraper
+ProBook,Unknown,739.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/34,WebScraper
+ThinkPad X240,Unknown,1311.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/35,WebScraper
+Aspire E1-572G,Unknown,581.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/36,WebScraper
+ThinkPad Yoga,Unknown,1033.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/37,WebScraper
+Pavilion,Unknown,609.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/38,WebScraper
+Inspiron 15,Unknown,745.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/39,WebScraper
+Dell XPS 13,Dell,1281.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/40,WebScraper
+ThinkPad X230,Unknown,1244.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/41,WebScraper
+HP 250 G3,Hp,520.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/42,WebScraper
+ThinkPad Yoga,Unknown,1223.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/43,WebScraper
+HP 350 G1,Hp,577.99,USD,https://webscraper.io/test-sites/e-commerce/static/product/44,WebScraper
+Asus VivoBook Max,Asus,399.0,USD,https://webscraper.io/test-sites/e-commerce/static/product/45,WebScraper
+Dell Vostro 15,Dell,488.78,USD,https://webscraper.io/test-sites/e-commerce/static/product/46,WebScraper
+Acer Spin 5,Acer,564.98,USD,https://webscraper.io/test-sites/e-commerce/static/product/47,WebScraper
+Acer Aspire A515-51-5654,Acer,679.0,USD,https://webscraper.io/test-sites/e-commerce/static/product/48,WebScraper
