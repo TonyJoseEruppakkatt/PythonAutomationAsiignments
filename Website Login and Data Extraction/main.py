@@ -1,17 +1,31 @@
+
 from playwright.sync_api import sync_playwright
+
+from pathlib import Path
 
 from config import WEBSITE_URL, USERNAME, PASSWORD
 
-from login import login_user, logout_user
+from login import check_existing_session, login_user
 
 from extractor import extract_reports, save_reports
 
 
+# Project paths
+BASE_DIR = Path(__file__).resolve().parent
+
+BROWSER_DATA = BASE_DIR / "browser_data"
+
+AUTH_FILE = BROWSER_DATA / "auth_state.json"
+
+
 def main():
 
-    print("=" * 50)
+    print("=" * 55)
     print(" WEBSITE LOGIN AND DATA EXTRACTION ")
-    print("=" * 50)
+    print("=" * 55)
+
+    # Create browser data folder
+    BROWSER_DATA.mkdir(exist_ok=True)
 
     with sync_playwright() as p:
 
@@ -19,35 +33,82 @@ def main():
             headless=False
         )
 
-        context = browser.new_context()
-
-        page = context.new_page()
-
-        authenticated = False
+        context = None
 
         try:
 
-            # Step 1: Login
-            authenticated = login_user(
-                page,
-                WEBSITE_URL,
-                USERNAME,
-                PASSWORD
-            )
+            # Check whether saved authentication exists
+            if AUTH_FILE.exists():
 
+                print("Saved authentication found.")
+
+                context = browser.new_context(
+                    storage_state=str(AUTH_FILE)
+                )
+
+                page = context.new_page()
+
+                # Check whether session is still valid
+                authenticated = check_existing_session(page)
+
+                if not authenticated:
+
+                    print("Creating a fresh browser session...")
+
+                    context.close()
+
+                    AUTH_FILE.unlink(missing_ok=True)
+
+                    context = browser.new_context()
+
+                    page = context.new_page()
+
+            else:
+
+                print("No saved authentication found.")
+
+                context = browser.new_context()
+
+                page = context.new_page()
+
+                authenticated = False
+
+            # Login only when session is invalid
             if not authenticated:
 
-                print("Stopping application.")
+                authenticated = login_user(
+                    page,
+                    WEBSITE_URL,
+                    USERNAME,
+                    PASSWORD
+                )
 
-                return
+                if not authenticated:
 
-            # Step 2: Extract reports
+                    print("Stopping application.")
+
+                    return
+
+                # Save authentication state
+                context.storage_state(
+                    path=str(AUTH_FILE)
+                )
+
+                print("Browser session saved successfully!")
+
+            else:
+
+                print("Reusing existing browser session!")
+
+            # Extract product information
             data = extract_reports(page)
 
-            # Step 3: Save reports
+            # Save CSV and Excel
             save_reports(data)
 
             print("Total records extracted:", len(data))
+
+            print("Session is preserved for next execution.")
 
         except Exception as e:
 
@@ -55,21 +116,17 @@ def main():
 
         finally:
 
-            # Step 4: Logout if authenticated
-            if authenticated:
+            if context:
 
-                logout_user(page)
-
-            # Step 5: Close browser
-            context.close()
+                context.close()
 
             browser.close()
 
             print("Browser closed.")
 
-            print("=" * 50)
+            print("=" * 55)
             print("APPLICATION COMPLETED")
-            print("=" * 50)
+            print("=" * 55)
 
 
 if __name__ == "__main__":

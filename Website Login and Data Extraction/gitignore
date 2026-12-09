@@ -2,4 +2,5 @@
 venv/
 __pycache__/
 logs/
+browser_data/
 output/
