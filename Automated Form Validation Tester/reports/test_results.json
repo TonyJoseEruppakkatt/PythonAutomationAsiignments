@@ -1,0 +1,58 @@
+[
+    {
+        "test_id":"TC01",
+        "test_name":"Valid Registration",
+        "expected_result":"Registration successful!",
+        "actual_result":"Registration successful!",
+        "submission_prevented":false,
+        "status":"PASS"
+    },
+    {
+        "test_id":"TC02",
+        "test_name":"All Fields Empty",
+        "expected_result":"Name is required",
+        "actual_result":"Name is required",
+        "submission_prevented":true,
+        "status":"PASS"
+    },
+    {
+        "test_id":"TC03",
+        "test_name":"Empty Email",
+        "expected_result":"Email is required",
+        "actual_result":"Email is required",
+        "submission_prevented":true,
+        "status":"PASS"
+    },
+    {
+        "test_id":"TC04",
+        "test_name":"Invalid Email",
+        "expected_result":"Invalid email format",
+        "actual_result":"Invalid email format",
+        "submission_prevented":true,
+        "status":"PASS"
+    },
+    {
+        "test_id":"TC05",
+        "test_name":"Weak Password",
+        "expected_result":"Password must contain at least 8 characters",
+        "actual_result":"Password must contain at least 8 characters",
+        "submission_prevented":true,
+        "status":"PASS"
+    },
+    {
+        "test_id":"TC06",
+        "test_name":"Invalid Phone Number",
+        "expected_result":"Phone number must contain exactly 10 digits",
+        "actual_result":"Phone number must contain exactly 10 digits",
+        "submission_prevented":true,
+        "status":"PASS"
+    },
+    {
+        "test_id":"TC07",
+        "test_name":"Password Mismatch",
+        "expected_result":"Passwords do not match",
+        "actual_result":"Passwords do not match",
+        "submission_prevented":true,
+        "status":"PASS"
+    }
+]

@@ -1,0 +1,8 @@
+test_id,test_name,expected_result,actual_result,submission_prevented,status
+TC01,Valid Registration,Registration successful!,Registration successful!,False,PASS
+TC02,All Fields Empty,Name is required,Name is required,True,PASS
+TC03,Empty Email,Email is required,Email is required,True,PASS
+TC04,Invalid Email,Invalid email format,Invalid email format,True,PASS
+TC05,Weak Password,Password must contain at least 8 characters,Password must contain at least 8 characters,True,PASS
+TC06,Invalid Phone Number,Phone number must contain exactly 10 digits,Phone number must contain exactly 10 digits,True,PASS
+TC07,Password Mismatch,Passwords do not match,Passwords do not match,True,PASS
