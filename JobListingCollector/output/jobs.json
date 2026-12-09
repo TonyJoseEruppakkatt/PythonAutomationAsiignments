@@ -1,0 +1,29 @@
+[
+    {
+        "job_title": "Python Developer",
+        "company_name": "ABC Technologies",
+        "location": "Bangalore",
+        "description": "Python, Django and REST API development.",
+        "experience": "2-4 Years",
+        "posting_date": "2 days ago",
+        "application_url": "https://example.com/jobs/python-101"
+    },
+    {
+        "job_title": "Data Analyst",
+        "company_name": "Data Solutions",
+        "location": "Chennai",
+        "description": "Python, SQL, Power BI and data analysis.",
+        "experience": "1-3 Years",
+        "posting_date": "1 day ago",
+        "application_url": "https://example.com/jobs/analyst-102"
+    },
+    {
+        "job_title": "Python Developer",
+        "company_name": "XYZ Software",
+        "location": "Kochi",
+        "description": "Flask, FastAPI and MySQL development.",
+        "experience": "3-5 Years",
+        "posting_date": "3 days ago",
+        "application_url": "https://example.com/jobs/python-103"
+    }
+]

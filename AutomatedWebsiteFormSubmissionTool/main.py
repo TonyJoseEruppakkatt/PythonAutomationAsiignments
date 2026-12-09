@@ -22,6 +22,7 @@ def load_config():
 # READ EMPLOYEE DATA
 # --------------------------------
 
+
 def read_employee_data(file_path):
 
     employees = []
@@ -32,15 +33,17 @@ def read_employee_data(file_path):
 
         for row in reader:
 
-            # Remove unwanted spaces
             row = {
-                key: value.strip() if value else ""
+                key.strip(): value.strip() if value else ""
                 for key, value in row.items()
             }
 
             employees.append(row)
 
+    print("Total records found:", len(employees))
+
     return employees
+
 
 
 # --------------------------------
@@ -252,12 +255,13 @@ def capture_screenshot(page, employee_name):
 # --------------------------------
 
 
+
 def save_result(employee, status):
 
     BASE_DIR = Path(__file__).resolve().parent
 
     file_path = (
-        BASE_DIR / "output" / "submission_results.csv"
+        BASE_DIR / "output" / "submission_report.csv"
     )
 
     file_exists = file_path.exists()
@@ -266,30 +270,35 @@ def save_result(employee, status):
 
         writer = csv.writer(file)
 
+        # Create report headers
         if not file_exists:
 
             writer.writerow([
-                "First Name",
-                "Last Name",
-                "Email",
-                "Status",
-                "Date"
+                "Record ID",
+                "Submission Status",
+                "Timestamp"
             ])
 
+        # Save submission details
         writer.writerow([
-            employee["first_name"],
-            employee["last_name"],
-            employee["email"],
+            employee["record_id"],
             status,
-            datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            datetime.now().strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
         ])
 
-    print("Submission result saved!")
+    print(
+        "Report updated for:",
+        employee["record_id"]
+    )
+
 
 
 # --------------------------------
 # MAIN PROGRAM
 # --------------------------------
+
 
 
 def main():
@@ -298,16 +307,24 @@ def main():
     print(" AUTOMATED WEBSITE FORM SUBMISSION")
     print("=" * 45)
 
+    BASE_DIR = Path(__file__).resolve().parent
+
     # Load configuration
     config = load_config()
 
-    # Read employee records
+    # Read multiple employee records
     employees = read_employee_data(
-        "input/employees.csv"
+        BASE_DIR / "input" / "employees.csv"
     )
 
     # Create output folders
     create_output_folders()
+
+    total_records = len(employees)
+
+    success_count = 0
+    failed_count = 0
+    error_count = 0
 
     with sync_playwright() as playwright:
 
@@ -321,13 +338,17 @@ def main():
             headless=config["headless"]
         )
 
-        for employee in employees:
+        for index, employee in enumerate(employees, start=1):
+
+            record_id = employee["record_id"]
+
+            print("\n" + "=" * 45)
 
             print(
-                "\nProcessing:",
-                employee["first_name"],
-                employee["last_name"]
+                f"Processing Record {index}/{total_records}"
             )
+
+            print("Record ID:", record_id)
 
             page = browser.new_page()
 
@@ -339,18 +360,16 @@ def main():
 
             try:
 
-                # Open DemoQA registration form
+                # Open website
                 page.goto(
                     config["website_url"],
                     wait_until="domcontentloaded"
                 )
 
-                # Wait for form to load
+                # Wait for form
                 page.locator(
                     "#firstName"
-                ).wait_for(
-                    state="visible"
-                )
+                ).wait_for(state="visible")
 
                 # Fill registration form
                 fill_registration_form(
@@ -360,18 +379,16 @@ def main():
 
                 print("Form filled successfully!")
 
-                # Capture screenshot before submission
-                filename = (
-                    f"output/screenshots/"
-                    f"{employee['first_name']}_filled.png"
+                # Screenshot before submission
+                screenshot_path = (
+                    BASE_DIR / "output" / "screenshots" /
+                    f"{record_id}_filled.png"
                 )
 
                 page.screenshot(
-                    path=filename,
+                    path=str(screenshot_path),
                     full_page=True
                 )
-
-                print("Filled form screenshot saved!")
 
                 # Submit form
                 page.locator("#submit").click()
@@ -381,65 +398,75 @@ def main():
                 # Verify submission
                 status = verify_submission(page)
 
-                print(
-                    "Submission status:",
-                    status
-                )
+                print("Submission status:", status)
 
-                # Capture screenshot after submission
-                filename = (
-                    f"output/screenshots/"
-                    f"{employee['first_name']}_submitted.png"
+                # Screenshot after submission
+                screenshot_path = (
+                    BASE_DIR / "output" / "screenshots" /
+                    f"{record_id}_submitted.png"
                 )
 
                 page.screenshot(
-                    path=filename,
+                    path=str(screenshot_path),
                     full_page=True
                 )
 
-                print("Submission screenshot saved!")
+                if status == "Success":
+                    success_count += 1
+
+                else:
+                    failed_count += 1
 
             except Exception as error:
 
                 status = "Error"
 
+                error_count += 1
+
                 print("Error:", error)
 
-                # Capture screenshot when an error occurs
                 try:
 
-                    filename = (
-                        f"output/screenshots/"
-                        f"{employee['first_name']}_error.png"
+                    screenshot_path = (
+                        BASE_DIR / "output" / "screenshots" /
+                        f"{record_id}_error.png"
                     )
 
                     page.screenshot(
-                        path=filename,
+                        path=str(screenshot_path),
                         full_page=True
                     )
-
-                    print("Error screenshot saved!")
 
                 except Exception:
                     pass
 
             finally:
 
-                # Save submission result
+                # Save individual record result
                 save_result(
                     employee,
                     status
                 )
 
-                # Close browser page
                 page.close()
 
-        # Close browser
         browser.close()
 
-    print("\nAll employee records processed!")
+    # Final summary
+    print("\n")
+    print("=" * 45)
+    print(" FINAL SUBMISSION SUMMARY")
+    print("=" * 45)
+
+    print("Total Records :", total_records)
+    print("Successful    :", success_count)
+    print("Failed        :", failed_count)
+    print("Errors        :", error_count)
 
     print("=" * 45)
+
+    print("Submission report generated!")
+    print("Location: output/submission_report.csv")
 
 
 if __name__ == "__main__":
