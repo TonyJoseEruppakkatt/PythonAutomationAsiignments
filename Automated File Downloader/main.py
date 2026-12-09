@@ -200,13 +200,14 @@ def get_unique_filename(folder, filename):
 # DOWNLOAD FILE
 # ==========================================
 
+
 def download_file(url, config):
 
     folder = config["destination_folder"]
 
-    attempts = config["retry_attempts"]
+    max_retries = config["retry_attempts"]
 
-    for attempt in range(1, attempts + 1):
+    for attempt in range(1, max_retries + 1):
 
         try:
 
@@ -214,9 +215,19 @@ def download_file(url, config):
 
                 print("Invalid URL:", url)
 
-                return None
+                return {
+                    "filename": "",
+                    "status": "Failed",
+                    "size": 0
+                }
 
-            print("\nDownloading:", url)
+            print(
+                f"\nDownloading: {url}"
+            )
+
+            print(
+                f"Attempt {attempt} of {max_retries}"
+            )
 
             with requests.get(
                 url,
@@ -225,8 +236,6 @@ def download_file(url, config):
             ) as response:
 
                 response.raise_for_status()
-
-                # Generate filename
 
                 filename = generate_filename(
                     url,
@@ -238,7 +247,7 @@ def download_file(url, config):
                     filename
                 )
 
-                # Avoid duplicate downloads
+                # Check whether file already exists
 
                 if os.path.exists(file_path):
 
@@ -250,9 +259,9 @@ def download_file(url, config):
                         "size": os.path.getsize(file_path)
                     }
 
-                # Save file using streaming
-
                 total_size = 0
+
+                # Download file
 
                 with open(file_path, "wb") as file:
 
@@ -266,7 +275,7 @@ def download_file(url, config):
 
                             total_size += len(chunk)
 
-                # Validate download
+                # Validate downloaded file
 
                 content_length = response.headers.get(
                     "Content-Length"
@@ -279,7 +288,7 @@ def download_file(url, config):
                         os.remove(file_path)
 
                         raise ValueError(
-                            "Downloaded file size does not match."
+                            "Downloaded file size mismatch."
                         )
 
                 if total_size == 0:
@@ -290,7 +299,10 @@ def download_file(url, config):
                         "Downloaded file is empty."
                     )
 
-                print("Download completed:", filename)
+                print(
+                    "Download successful:",
+                    filename
+                )
 
                 return {
                     "filename": filename,
@@ -305,12 +317,18 @@ def download_file(url, config):
         ) as error:
 
             print(
-                f"Attempt {attempt} failed: {error}"
+                f"Download attempt {attempt} failed."
             )
 
-            if attempt == attempts:
+            print("Reason:", error)
 
-                print("Download failed.")
+            if attempt < max_retries:
+
+                print("Retrying download...")
+
+            else:
+
+                print("Maximum retry attempts reached.")
 
                 return {
                     "filename": "",
@@ -318,7 +336,12 @@ def download_file(url, config):
                     "size": 0
                 }
 
-    return None
+    return {
+        "filename": "",
+        "status": "Failed",
+        "size": 0
+    }
+
 
 
 # ==========================================

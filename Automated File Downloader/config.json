@@ -4,7 +4,8 @@
     "destination_folder": "downloads",
     "report_folder": "reports",
     "report_file": "download_report.csv",
-    "retry_attempts": 3,
+    "retry_attempts": 5,
     "timeout": 30,
     "chunk_size": 8192
 }
+
