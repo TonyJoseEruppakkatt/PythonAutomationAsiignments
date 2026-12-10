@@ -1,3 +1,4 @@
+
 {
     "check_interval_minutes": 5,
     "timeout": 20,
@@ -6,16 +7,38 @@
         {
             "name": "Example Domain",
             "url": "https://example.com",
-            "selector": "body",
             "method": "requests",
-            "important": true
+            "important": true,
+            "sections": [
+                {
+                    "name": "Main Heading",
+                    "selector": "h1",
+                    "important": true
+                },
+                {
+                    "name": "Page Description",
+                    "selector": "p",
+                    "important": false
+                }
+            ]
         },
         {
             "name": "Python Website",
             "url": "https://www.python.org",
-            "selector": "body",
             "method": "requests",
-            "important": true
+            "important": true,
+            "sections": [
+                {
+                    "name": "Main Heading",
+                    "selector": "h1",
+                    "important": true
+                },
+                {
+                    "name": "Introduction",
+                    "selector": ".introduction",
+                    "important": true
+                }
+            ]
         }
     ],
     "email": {

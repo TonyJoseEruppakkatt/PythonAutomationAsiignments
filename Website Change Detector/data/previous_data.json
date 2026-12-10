@@ -12,5 +12,32 @@
         "content": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
         "hash": "1fee09bc488e1478fcf221ecc2df8d290e12e2b8ac4032ddc2afd409aa38a5e7",
         "last_checked": "2026-12-10T13:01:10+05:30"
+    },
+    "Example Domain::Page Description": {
+        "website": "Example Domain",
+        "section": "Page Description",
+        "url": "https://example.com",
+        "selector": "p",
+        "content": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes.",
+        "hash": "1fee09bc488e1478fcf221ecc2df8d290e12e2b8ac4032ddc2afd409aa38a5e7",
+        "last_checked": "2026-12-10T14:00:19.468982"
+    },
+    "Python Website::Main Heading": {
+        "website": "Python Website",
+        "section": "Main Heading",
+        "url": "https://www.python.org",
+        "selector": "h1",
+        "content": "Functions Defined\nAll the Flow You’d Expect\nCompound Data Types\nIntuitive Interpretation\nQuick & Easy to Learn",
+        "hash": "775eacadab9cf15eec0e673dd5fc3b94074bac3f6bc16b8be0ac1c1ff5942dbd",
+        "last_checked": "2026-12-10T14:00:20.554085"
+    },
+    "Python Website::Introduction": {
+        "website": "Python Website",
+        "section": "Introduction",
+        "url": "https://www.python.org",
+        "selector": ".introduction",
+        "content": "Python is a programming language that lets you work quickly and integrate systems more effectively. Learn More",
+        "hash": "2fa37c963c3cbea2fb5a0838b9b7e1e6d7692df630a0fc7bd07f64432903f898",
+        "last_checked": "2026-12-10T14:00:21.751178"
     }
 }
