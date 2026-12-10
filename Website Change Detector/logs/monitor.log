@@ -1,0 +1,304 @@
+2026-12-10 10:22:58,334 | WARNING | Empty content extracted from Example Domain
+2026-12-10 10:22:59,129 | WARNING | Empty content extracted from Python Website
+2026-12-10 10:27:59,955 | WARNING | Empty content extracted from Example Domain
+2026-12-10 10:28:00,664 | WARNING | Empty content extracted from Python Website
+2026-12-10 10:33:02,050 | WARNING | Empty content extracted from Example Domain
+2026-12-10 10:33:03,090 | WARNING | Empty content extracted from Python Website
+2026-12-10 10:33:24,007 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'url'
+2026-12-10 10:33:24,010 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'url'
+2026-12-10 10:38:24,125 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'url'
+2026-12-10 10:38:24,126 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'url'
+2026-12-10 10:43:24,251 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'url'
+2026-12-10 10:43:24,254 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'url'
+2026-12-10 10:48:24,402 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'url'
+2026-12-10 10:48:24,405 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'url'
+2026-12-10 10:48:54,747 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 10:48:54,748 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 10:53:54,881 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 10:53:54,884 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 10:58:55,021 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 10:58:55,024 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 11:03:55,180 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 11:03:55,183 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 11:08:55,307 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 11:08:55,309 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 11:13:55,441 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 11:13:55,445 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:03:59,839 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:03:59,875 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:09:00,043 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:09:00,047 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:15:59,205 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:15:59,209 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:20:59,375 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:20:59,389 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:37:27,679 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:37:27,686 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:42:27,823 | ERROR | Error monitoring website Example Domain
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:42:27,826 | ERROR | Error monitoring website Python Website
+Traceback (most recent call last):
+  File "D:\PythonAutomationAsiignments\Website Change Detector\main.py", line 118, in check_all_websites
+    new_content = fetch_and_extract(
+        url=url,
+    ...<9 lines>...
+        )
+    )
+TypeError: fetch_and_extract() got an unexpected keyword argument 'retries'
+2026-12-10 12:44:21,420 | WARNING | Empty content extracted from Example Domain
+2026-12-10 12:44:22,143 | INFO | Initial content saved for Python Website
+2026-12-10 12:49:23,876 | WARNING | Empty content extracted from Example Domain
+2026-12-10 12:49:24,603 | INFO | No changes detected for Python Website
+2026-12-10 12:54:48,247 | WARNING | Empty content extracted from Example Domain
+2026-12-10 12:54:49,030 | INFO | No changes detected for Python Website
+2026-12-10 12:59:51,167 | WARNING | Empty content extracted from Example Domain
+2026-12-10 12:59:52,211 | INFO | No changes detected for Python Website
+2026-12-10 13:01:10,962 | INFO | Initial content saved for Example Domain
+2026-12-10 13:01:11,804 | INFO | Change detected for Python Website

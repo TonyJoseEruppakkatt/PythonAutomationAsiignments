@@ -1,0 +1,28 @@
+{
+    "check_interval_minutes": 5,
+    "timeout": 20,
+    "retry_attempts": 3,
+    "websites": [
+        {
+            "name": "Example Domain",
+            "url": "https://example.com",
+            "selector": "body",
+            "method": "requests",
+            "important": true
+        },
+        {
+            "name": "Python Website",
+            "url": "https://www.python.org",
+            "selector": "body",
+            "method": "requests",
+            "important": true
+        }
+    ],
+    "email": {
+        "enabled": false,
+        "smtp_server": "smtp.gmail.com",
+        "smtp_port": 587,
+        "sender_email": "",
+        "receiver_email": ""
+    }
+}
